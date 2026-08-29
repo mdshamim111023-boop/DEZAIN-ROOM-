@@ -1,0 +1,6 @@
+{
+  "name": "DEZAIN ROOM",
+  "description": "Sleek interface for Dezain Room design store: jersey, logo, and thumbnail design services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
