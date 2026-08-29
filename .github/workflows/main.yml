@@ -22,3 +22,32 @@ jobs:
         with:
           name: DEZAIN-ROOM-APK
           path: app/build/outputs/apk/debug/*.apk
+name: Build DEZAIN ROOM APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+      - name: Make gradlew executable
+        run: chmod +x gradlew || true
+      - name: Create debug keystore
+        run: |
+          rm -f debug.keystore app/debug.keystore
+          keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          cp debug.keystore app/debug.keystore || true
+      - name: Build APK
+        run: |
+          if [ -f "./gradlew" ]; then ./gradlew assembleDebug; else gradle wrapper && ./gradlew assembleDebug; fi
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: DEZAIN-ROOM-APK
+          path: app/build/outputs/apk/debug/*.apk
